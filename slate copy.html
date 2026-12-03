@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1, width=device-width">
+    <title>AUB OSB | MBA Apply</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="css/util.css">
+    <link rel="icon" href="images/favicon.ico" type="image/png">
+    <link rel="stylesheet" href="css/main-V4.css">
+    <link rel="stylesheet" href="css/main-programs-V4.css">
+    <!-- Slate form skin (must come last) -->
+    <link rel="stylesheet" href="slate.css">
+
+    <style>
+        .page-wrapper::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -2;
+            background: url("images/AUB-OSB-MBA-bg.jpg") no-repeat center top / cover;
+            pointer-events: none;
+        }
+
+        @supports not (position: fixed) {
+            .page-wrapper {
+                background: url("images/AUB-OSB-MBA-bg.jpg") no-repeat center top / cover fixed;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .page-wrapper::after {
+                background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("images/AUB-OSB-MBA-bg-mobile.jpg");
+            }
+
+            @supports not (position: fixed) {
+                .page-wrapper {
+                    background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("images/AUB-OSB-MBA-bg-mobile.jpg");
+                }
+            }
+        }
+    </style>
+</head>
+<!-- lii - remove the error when input ids changed -->
+
+<body>
+    <div class="page-wrapper">
+        <div class="container">
+            <div class="grid-2cols">
+                <!-- LEFT COLUMN -->
+                <div class="">
+                    <div class="logo">
+                        <a href="#" style="text-decoration: none">
+                            <div class="logo-img">
+                                <img class="OSBLogo" src="images/AUB-OSB-Logo.png" alt="logo"
+                                    onclick="window.location.href='https://www.aub.edu.lb/osb';"
+                                    style="cursor:pointer;">
+                            </div>
+                        </a>
+                    </div>
+                    <div class="hero-content">
+                        <h1>AN MBA FOR<br>A CHANGING WORLD</h1>
+                        <div class="hero-subtitle">Complete the form<br>in just a few minutes</div>
+                        <div class="button-group">
+                            <a href="https://www.aub.edu.lb/osb/Masters/MBA/index.html" class="btn-primary">Visit
+                                Website</a>
+                            <a href="GR-MBA-Brochure.html" class="btn-outline">Download Brochure</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: SLATE FORM CARD -->
+                <div class="form-card">
+                    <div class="slate-form-container is-loading" id="slateFormContainer">
+                        <!-- Loading skeleton (removed by script when Slate has rendered the form) -->
+                        <div class="form-skeleton" id="formSkeleton" role="status" aria-live="polite">
+                            <div class="skeleton-status">
+                                <div class="skeleton-spinner"></div><span>Loading application form…</span>
+                            </div>
+                            <div class="skeleton-label"></div>
+                            <div class="skeleton-bar"></div>
+                            <div class="skeleton-label"></div>
+                            <div class="skeleton-bar"></div>
+                            <div class="skeleton-label"></div>
+                            <div class="skeleton-bar"></div>
+                            <div class="skeleton-label"></div>
+                            <div class="skeleton-bar"></div>
+                            <div class="skeleton-bar submit"></div>
+                        </div>
+                        <p class="form-fallback" id="formFallback">The form couldn’t load. Please refresh the page or <a
+                                href="https://www.aub.edu.lb/osb">contact admissions</a>.</p>
+
+                        <!-- Slate embed. Swap abe.test.technolutions.net for the production Slate domain when live. -->
+                        <div id="form_fcb26f35-ca8e-43c1-b1cd-1b516aa6e1db">
+                            <script async="async"
+                                src="https://join.aub.edu.lb/register/?id=fcb26f35-ca8e-43c1-b1cd-1b516aa6e1db&amp;output=embed&amp;div=form_fcb26f35-ca8e-43c1-b1cd-1b516aa6e1db">/**/</script>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="grid-2cols">
+                <!-- Info cards -->
+                <div class="info-card">
+                    <h3>Program Overview</h3>
+                    <ul class="bullet-list">
+                        <li><i class="fa-regular fa-clock"></i> Available in full-time or part-time</li>
+                        <li><i class="fas fa-chalkboard-user"></i> Taught by world-renowned professors</li>
+                        <li><i class="fas fa-code-branch"></i> Cutting-edge curriculum</li>
+                        <li><i class="fas fa-globe"></i> Admission to an international alumni network</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>Main Admission Requirements</h3>
+                    <ul class="bullet-list">
+                        <li><i class="fas fa-graduation-cap"></i> Bachelor's Degree with a good GPA</li>
+                        <li><i class="fas fa-briefcase"></i> At least two years of work experience</li>
+                        <li><i class="fas fa-chart-line"></i> GMAT score</li>
+                        <li><i class="fas fa-language"></i> Fluent in written and spoken English</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-legal">By submitting this form you are undertaking that the information provided is
+                accurate. You are also consenting to processing of your information for the specified purpose in
+                accordance with relevant data protection laws. The University will maintain confidentiality of the
+                personal information. The information may be used by the University to communicate with you and inform
+                you about our programs and higher education offerings.</div>
+            <div class="copyright">©2026 American University of Beirut, OSB All Rights Reserved</div>
+            <div class="social-icons">
+                <a target="_blank" href="https://www.facebook.com/OSBAUB/"><i class="fab fa-facebook-f"></i></a>
+                <a target="_blank" href="https://twitter.com/aubosb"><i class="fab fa-x-twitter"></i></a>
+                <a target="_blank"
+                    href="https://www.linkedin.com/company/aub-suliman-s-olayan-school-of-business-osb-/"><i
+                        class="fab fa-linkedin-in"></i></a>
+                <a target="_blank" href="https://www.instagram.com/osb_aub/"><i class="fab fa-instagram"></i></a>
+                <a target="_blank" href="https://www.youtube.com/@AUBOSB"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* Swap skeleton for the form once Slate has rendered it, and match the Salesforce labels/placeholders */
+        (function () {
+            var box = document.getElementById('slateFormContainer');
+            var skeleton = document.getElementById('formSkeleton');
+            var fallback = document.getElementById('formFallback');
+            var done = false;
+            var text = { 'sys:first': 'First Name', 'sys:last': 'Last Name', 'sys:email': 'Email', 'phone-number-with-code': 'Phone' };
+
+            function ready() {
+                if (done) return;
+                if (!box.querySelector('form[data-ready="1"]') || !box.querySelector('.form_question')) return;
+                done = true; obs.disconnect(); clearTimeout(timer);
+                Object.keys(text).forEach(function (k) {
+                    var q = box.querySelector('[data-export="' + k + '"]'); if (!q) return;
+                    var l = q.querySelector('.form_label'); if (l) l.textContent = text[k];
+                    var i = q.querySelector('input'); if (i) i.placeholder = text[k];
+                });
+                var s = box.querySelector('.mobile-country-select'); if (s) s.setAttribute('aria-label', 'Country code');
+                var n = box.querySelector('.mobile-number-input'); if (n) n.setAttribute('aria-label', 'Phone');
+                skeleton.classList.add('hidden');
+                box.classList.remove('is-loading'); box.classList.add('is-ready');
+                watchErrors();
+            }
+
+            /* Show a small message under any field Slate flags as invalid (same wording style as the Salesforce page) */
+            var msgs = {
+                'sys:first': 'First Name is required', 'sys:last': 'Last Name is required',
+                'sys:email': 'Valid email is required: ex@abc.xyz', 'phone-number-with-code': 'Phone number is required'
+            };
+            function sync() {
+                box.querySelectorAll('.form_question:not(.hidden)').forEach(function (q) {
+                    var bad = q.classList.contains('validate_error') || q.querySelector('.validate_error, [aria-invalid="true"]');
+                    var m = q.querySelector(':scope > .slate-error');
+                    if (!bad) { if (m) m.remove(); return; }
+                    var exp = q.getAttribute('data-export');
+                    var f = q.querySelector('.mobile-number-input') || q.querySelector('input:not([type=hidden]), select');
+                    var empty = !f || !f.value.trim();
+                    var l = q.querySelector('.form_label');
+                    var name = (l ? l.textContent : 'This field').replace(/\s*\*\s*$/, '').trim();
+                    var t = msgs[exp] || (empty ? name + ' is required' : name + ' is not valid');
+                    if (!empty && (exp === 'sys:first' || exp === 'sys:last')) t = name + ' must start with a capital letter';
+                    if (!m) { m = document.createElement('div'); m.className = 'error-message slate-error'; m.setAttribute('role', 'alert'); q.appendChild(m); }
+                    if (m.textContent !== t) m.textContent = t;
+                });
+            }
+            function watchErrors() {
+                var raf;
+                new MutationObserver(function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); })
+                    .observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-invalid'] });
+            }
+            var obs = new MutationObserver(ready);
+            obs.observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-ready'] });
+            var timer = setTimeout(function () { if (done) return; skeleton.classList.add('hidden'); fallback.style.display = 'block'; }, 15000);
+            ready();
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,315 @@
+/* ============================================
+   Slate form skin – makes the embedded Slate form look like the
+   Salesforce form. Loaded AFTER main-V4.css and main-programs-V4.css.
+   (Inputs, selects, card, button base styles are inherited from those files.)
+   ============================================ */
+
+#slateFormContainer .hidden {
+    display: none !important;
+}
+
+#slateFormContainer #form_description {
+    display: none !important;
+}
+
+/* "* Denotes a required field." */
+
+/* field wrapper  = .form-group */
+#slateFormContainer .form_question {
+    margin: 0 0 1rem;
+    padding: 0;
+}
+
+#slateFormContainer fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+/* label  = .label-input100 */
+#slateFormContainer .form_label,
+#slateFormContainer legend {
+    display: block;
+    padding: 0;
+    margin: 0 0 .35rem;
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: rgb(255, 255, 240);
+}
+
+#slateFormContainer .form_question[data-required="1"] .form_label::after {
+    content: " *";
+}
+
+/* inputs: same look as .form-card input (inherited) – just make sure Slate defaults don't win */
+#slateFormContainer .form_responses {
+    margin: 0;
+}
+
+#slateFormContainer input[type=text],
+#slateFormContainer input[type=email],
+#slateFormContainer input[type=tel],
+#slateFormContainer select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 3px;
+    padding: .7rem .9rem;
+    font: inherit;
+    font-size: .95rem;
+    color: #fff;
+    background: rgba(255, 255, 255, .1);
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: var(--radius-md);
+    box-shadow: none;
+    outline: none;
+}
+
+#slateFormContainer input:focus,
+#slateFormContainer select:focus {
+    background: rgba(0, 0, 0, .15);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(0, 51, 102, .5);
+}
+
+#slateFormContainer input::placeholder {
+    color: rgba(255, 255, 255, .8);
+}
+
+#slateFormContainer input:-webkit-autofill {
+    -webkit-text-fill-color: #fff;
+    transition: background-color 9999s;
+}
+
+#slateFormContainer input.validate_error,
+#slateFormContainer select.validate_error {
+    border-color: #ff5e6e;
+}
+
+/* phone: country select + number inside one rounded box (like intl-tel-input) */
+#slateFormContainer .mobile-input-container {
+    display: flex;
+    align-items: stretch;
+    margin-top: 3px;
+    background: rgba(255, 255, 255, .1);
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+#slateFormContainer .mobile-input-container:focus-within {
+    background: rgba(0, 0, 0, .15);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(0, 51, 102, .5);
+}
+
+#slateFormContainer .mobile-input-container select,
+#slateFormContainer .mobile-input-container input {
+    margin: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#slateFormContainer .mobile-country-select {
+    flex: 0 0 150px;
+    width: 150px;
+    padding-right: .4rem;
+}
+
+#slateFormContainer .mobile-number-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-left: .4rem;
+}
+
+/* errors  = .error-message */
+#slateFormContainer .error:not(.hidden),
+#slateFormContainer .form_error {
+    color: #ffa0a0;
+    font-size: .7rem;
+    margin-top: 4px;
+}
+
+/* submit  = .btn-submit */
+#slateFormContainer .form_action_submit {
+    margin: 0;
+}
+
+#slateFormContainer .form_button_submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 52px;
+    margin-top: .5rem;
+    padding: .85rem;
+    background: #fff;
+    color: var(--color-primary-dark);
+    border: 0;
+    border-radius: var(--radius-md);
+    font: 700 1rem var(--font-family);
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#slateFormContainer .form_button_submit:hover {
+    background: #eef2f7;
+    transform: scale(.98);
+}
+
+#slateFormContainer .form_button_submit:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+
+/* ---------- loading skeleton (same field sizes as the real form) ---------- */
+.form-skeleton {
+    display: block;
+}
+
+.form-skeleton.hidden {
+    display: none;
+}
+
+.skeleton-status {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: 1.1rem;
+    font-size: .875rem;
+    color: rgba(255, 255, 255, .85);
+}
+
+.skeleton-spinner {
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(255, 255, 255, .3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: sk-spin .8s linear infinite;
+}
+
+.skeleton-label,
+.skeleton-bar {
+    background: linear-gradient(90deg, rgba(255, 255, 255, .1) 25%, rgba(255, 255, 255, .25) 50%, rgba(255, 255, 255, .1) 75%);
+    background-size: 200% 100%;
+    animation: sk-shimmer 1.4s infinite;
+}
+
+.skeleton-label {
+    height: 12px;
+    width: 30%;
+    border-radius: 6px;
+    margin-bottom: .45rem;
+}
+
+.skeleton-bar {
+    height: 42px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, .25);
+    margin-bottom: 1rem;
+}
+
+.skeleton-bar.submit {
+    height: 52px;
+    margin-top: .5rem;
+    margin-bottom: 0;
+}
+
+.form-fallback {
+    display: none;
+    font-size: .875rem;
+    color: #ffa0a0;
+    text-align: center;
+}
+
+.form-fallback a {
+    color: #fff;
+}
+
+#slateFormContainer.is-loading .form_container {
+    display: none;
+}
+
+#slateFormContainer.is-ready .form_container {
+    animation: sk-fade .35s ease;
+}
+
+@keyframes sk-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes sk-shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes sk-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* ---------- validation: match the Salesforce page (plain field + small pink text under it) ---------- */
+/* Slate paints the whole question pink on error – switch that off */
+#slateFormContainer .form_question,
+#slateFormContainer .form_question *:not(input):not(select):not(button):not(option) {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+#slateFormContainer .form_question {
+    border: 0 !important;
+    outline: 0 !important;
+}
+
+#slateFormContainer .mobile-input-container {
+    background-color: rgba(255, 255, 255, .1) !important;
+}
+
+#slateFormContainer .mobile-input-container:focus-within {
+    background-color: rgba(0, 0, 0, .15) !important;
+    box-shadow: 0 0 0 2px rgba(0, 51, 102, .5) !important;
+}
+
+/* the field itself keeps its normal look (Salesforce page shows no red border) */
+#slateFormContainer input.validate_error,
+#slateFormContainer select.validate_error {
+    background-color: rgba(255, 255, 255, .1) !important;
+    border-color: rgba(255, 255, 255, .7);
+}
+
+/* Slate's summary box at the top of the form – replaced by the per-field messages below */
+#slateFormContainer form>.error,
+#slateFormContainer [id$="_error"] {
+    display: none !important;
+}
+
+/* per-field message (added by the script) = .error-message */
+#slateFormContainer .slate-error {
+    color: #ffa0a0;
+    font-size: .7rem;
+    margin-top: 4px;
+    line-height: 1.3;
+}
